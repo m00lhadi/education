@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اختبار المكونات المادية للحاسوب</title>
+  <style>
+    body { font-family: "Tahoma", sans-serif; background: #f9fbfd; padding: 20px; line-height: 1.8; }
+    h1 { text-align: center; color: #1a5276; }
+    .question { margin-bottom: 15px; padding: 10px; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px #ccc; }
+    button { padding: 10px 20px; background: #117864; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #0e6251; }
+    #result { font-size: 20px; font-weight: bold; margin-top: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>💻 اختبار: المكونات المادية للحاسوب</h1>
+  <form id="quizForm">
+
+    <div class="question">
+      1. أي من التالي يعد وحدة إخراج؟<br>
+      <input type="radio" name="q1" value="0"> لوحة المفاتيح<br>
+      <input type="radio" name="q1" value="0"> الفأرة<br>
+      <input type="radio" name="q1" value="1"> الطابعة
+    </div>
+
+    <div class="question">
+      2. أي من هذه الوسائط يخزن أكبر كمية من البيانات؟<br>
+      <input type="radio" name="q2" value="0"> القرص المرن<br>
+      <input type="radio" name="q2" value="1"> القرص الصلب<br>
+      <input type="radio" name="q2" value="0"> CD
+    </div>
+
+    <div class="question">
+      3. ما الجزء المسؤول عن التحكم في العمليات داخل الحاسوب؟<br>
+      <input type="radio" name="q3" value="1"> وحدة التحكم (CU)<br>
+      <input type="radio" name="q3" value="0"> وحدة الحساب والمنطق (ALU)<br>
+      <input type="radio" name="q3" value="0"> الذاكرة
+    </div>
+
+    <div class="question">
+      4. أي من التالي يعتبر وحدة إدخال؟<br>
+      <input type="radio" name="q4" value="1"> الماسح الضوئي<br>
+      <input type="radio" name="q4" value="0"> الشاشة<br>
+      <input type="radio" name="q4" value="0"> الطابعة
+    </div>
+
+    <div class="question">
+      5. لوحة المفاتيح تعتبر من وحدات التخزين.<br>
+      <input type="radio" name="q5" value="0"> صح<br>
+      <input type="radio" name="q5" value="1"> خطأ
+    </div>
+
+    <div class="question">
+      6. أي من هذه الذاكرات دائمية ولا تفقد البيانات عند إيقاف التشغيل؟<br>
+      <input type="radio" name="q6" value="0"> RAM<br>
+      <input type="radio" name="q6" value="1"> ROM<br>
+      <input type="radio" name="q6" value="0"> Cache
+    </div>
+
+    <div class="question">
+      7. 1024 GB = 1 … ؟<br>
+      <input type="radio" name="q7" value="1"> TB<br>
+      <input type="radio" name="q7" value="0"> MB<br>
+      <input type="radio" name="q7" value="0"> KB
+    </div>
+
+    <div class="question">
+      8. أي من هذه الشاشات أقدم تقنية؟<br>
+      <input type="radio" name="q8" value="0"> LED<br>
+      <input type="radio" name="q8" value="0"> LCD<br>
+      <input type="radio" name="q8" value="1"> CRT
+    </div>
+
+    <div class="question">
+      9. أي من التالي وحدة تخزين متنقلة؟<br>
+      <input type="radio" name="q9" value="0"> الفأرة<br>
+      <input type="radio" name="q9" value="1"> USB Flash<br>
+      <input type="radio" name="q9" value="0"> لوحة المفاتيح
+    </div>
+
+    <div class="question">
+      10. السماعات من وحدات الإخراج.<br>
+      <input type="radio" name="q10" value="1"> صح<br>
+      <input type="radio" name="q10" value="0"> خطأ
+    </div>
+
+    <button type="button" onclick="checkAnswers()">عرض النتيجة</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function checkAnswers() {
+      let score = 0;
+      const form = document.forms['quizForm'];
+      for (let i = 1; i <= 10; i++) {
+        const q = form['q' + i];
+        for (let j = 0; j < q.length; j++) {
+          if (q[j].checked && q[j].value == "1") {
+            score++;
+          }
+        }
+      }
+      document.getElementById("result").innerHTML =
+        "✅ نتيجتك: " + score + " من 10";
+    }
+  </script>
+</body>
+</html>
